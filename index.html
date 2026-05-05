@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SPA Kampoeng – Beauty of Muslimah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --cream: #FAF4F0;
+      --blush: #F2E8E2;
+      --rose:  #C0736A;
+      --deep:  #6B1E1E;
+      --muted: #8B6E67;
+      --dark:  #2C1A17;
+      --gold:  #C9A96E;
+      --white: #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Josefin Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+    }
+
+    /* ===== ANNOUNCEMENT BAR ===== */
+    .announcement-bar {
+      background: var(--deep);
+      color: #fff;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 3px;
+      padding: 9px 0;
+      text-transform: uppercase;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: var(--white);
+      border-bottom: 1px solid #e8d9d2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 26px;
+      color: var(--deep);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--dark);
+      transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--rose);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--rose); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-icons { display: flex; gap: 16px; align-items: center; }
+    .nav-icons button {
+      background: none; border: none;
+      cursor: pointer; font-size: 18px;
+      color: var(--muted);
+      transition: color .25s;
+    }
+    .nav-icons button:hover { color: var(--rose); }
+    .btn-book {
+      background: var(--deep);
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 2px;
+      font-size: 11px !important;
+      letter-spacing: 2px;
+      transition: background .3s !important;
+    }
+    .btn-book:hover { background: var(--rose) !important; }
+    .btn-book::after { display: none !important; }
+
+    /* ===== HAMBURGER (MOBILE) ===== */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 1.5px; background: var(--dark); display: block; transition: .3s; }
+
+    /* ===== HERO ===== */
+    #home {
+      min-height: 92vh;
+      background: linear-gradient(135deg, #f5e8e0 0%, #e8cfc7 40%, #d4a99e 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0 80px;
+    }
+    .hero-bg-text {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 260px;
+      color: rgba(192,115,106,0.07);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      white-space: nowrap;
+      pointer-events: none;
+      font-style: italic;
+      letter-spacing: -10px;
+    }
+    .hero-content {
+      position: relative;
+      max-width: 620px;
+      animation: fadeUp .9s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--rose);
+      border: 1px solid var(--rose);
+      padding: 5px 14px;
+      margin-bottom: 24px;
+      border-radius: 50px;
+    }
+    .hero-content h1 {
+      font-size: 80px;
+      line-height: 1.0;
+      color: var(--deep);
+      margin-bottom: 10px;
+    }
+    .hero-content h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+    .hero-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      line-height: 1.8;
+      margin: 20px 0 36px;
+      max-width: 420px;
+    }
+    .hero-btns { display: flex; gap: 16px; }
+    .btn-primary {
+      background: var(--deep);
+      color: #fff;
+      padding: 14px 32px;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background .3s, transform .2s;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+    .btn-primary:hover { background: var(--rose); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid var(--deep);
+      color: var(--deep);
+      padding: 14px 32px;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all .3s;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+    .btn-outline:hover { background: var(--deep); color: #fff; }
+    .hero-image-float {
+      position: absolute;
+      right: 80px; top: 50%;
+      transform: translateY(-50%);
+      width: 360px; height: 480px;
+      border-radius: 200px 200px 0 0;
+      background: linear-gradient(180deg, #d4a99e, #c07880);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(107,30,30,0.2);
+      animation: fadeUp .9s .2s ease both;
+    }
+    .hero-floatbadge {
+      position: absolute;
+      bottom: 60px; right: 460px;
+      background: white;
+      border-radius: 12px;
+      padding: 14px 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      font-size: 11px;
+      animation: fadeUp 1s .4s ease both;
+    }
+    .hero-floatbadge strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: var(--deep);
+      display: block;
+    }
+    .hero-floatbadge span { color: var(--muted); letter-spacing: 1px; }
+
+    /* HERO STATS */
+    .hero-stats {
+      position: absolute;
+      bottom: 50px; left: 80px;
+      display: flex; gap: 48px;
+      animation: fadeUp 1s .6s ease both;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      color: var(--deep);
+    }
+    .stat-lbl {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ===== SECTION WRAPPER ===== */
+    .section { padding: 100px 80px; }
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .section-tag {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--rose);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 14px;
+    }
+    .section-header h2 {
+      font-size: 52px;
+      color: var(--deep);
+      line-height: 1.1;
+    }
+    .section-header p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 480px;
+      margin: 14px auto 0;
+      line-height: 1.8;
+    }
+    .divider {
+      width: 48px; height: 2px;
+      background: var(--gold);
+      margin: 16px auto 0;
+    }
+
+    /* ===== CATEGORIES (HOMEPAGE) ===== */
+    .categories {
+      background: var(--white);
+      padding: 60px 80px;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .cat-card {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      height: 260px;
+      cursor: pointer;
+      transition: transform .3s;
+    }
+    .cat-card:hover { transform: translateY(-6px); }
+    .cat-card .cat-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+    .cat-card:hover .cat-img { transform: scale(1.08); }
+    .cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(107,30,30,0.8));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+    }
+    .cat-overlay .cat-icon { font-size: 22px; margin-bottom: 6px; }
+    .cat-overlay h3 {
+      color: #fff;
+      font-size: 18px;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .cat-overlay p { color: rgba(255,255,255,0.75); font-size: 10px; letter-spacing: 2px; }
+
+    /* ===== FEATURED TREATMENTS ===== */
+    #services {
+      background: var(--blush);
+    }
+    .treat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .treat-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(107,30,30,0.06);
+      transition: box-shadow .3s, transform .3s;
+    }
+    .treat-card:hover {
+      box-shadow: 0 12px 40px rgba(107,30,30,0.12);
+      transform: translateY(-4px);
+    }
+    .treat-img {
+      width: 100%; height: 200px;
+      background: linear-gradient(135deg, #e8c4bc, #c0736a);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+    }
+    .treat-body { padding: 24px; }
+    .treat-body .badge {
+      display: inline-block;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--rose);
+      border: 1px solid var(--rose);
+      padding: 3px 10px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .treat-body h3 {
+      font-size: 22px;
+      color: var(--deep);
+      margin-bottom: 8px;
+    }
+    .treat-body p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .treat-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #f0e4e0;
+      padding-top: 16px;
+    }
+    .treat-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--deep);
+    }
+    .treat-price span {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      display: block;
+    }
+    .treat-dur {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* PRICE TABLE */
+    .price-section {
+      background: var(--white);
+      padding: 60px 80px;
+    }
+    .price-table {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px dashed #e8d4cf;
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-name {
+      font-size: 15px;
+      color: var(--dark);
+    }
+    .price-dots {
+      flex: 1;
+      border-bottom: 1px dotted #d4b5ae;
+      margin: 0 16px;
+      margin-bottom: 2px;
+    }
+    .price-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--deep);
+    }
+
+    /* ===== WHY CHOOSE US ===== */
+    .why-section {
+      background: var(--deep);
+      padding: 80px;
+      color: white;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      margin-top: 60px;
+    }
+    .why-item {
+      text-align: center;
+      padding: 32px 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      transition: background .3s;
+    }
+    .why-item:hover { background: rgba(255,255,255,0.05); }
+    .why-icon { font-size: 36px; margin-bottom: 20px; }
+    .why-item h3 {
+      font-size: 22px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .why-item p { font-size: 12px; line-height: 1.8; color: rgba(255,255,255,0.7); }
+    .why-header { text-align: center; }
+    .why-header .section-tag { color: var(--gold); }
+    .why-header h2 { color: white; font-size: 52px; }
+
+    /* ===== SHOP ===== */
+    .shop-section { background: var(--blush); padding: 80px; }
+    .shop-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 8px 20px;
+      border: 1px solid #d4b5ae;
+      border-radius: 50px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      background: none;
+      color: var(--muted);
+      font-family: 'Josefin Sans', sans-serif;
+      text-transform: uppercase;
+      transition: all .25s;
+    }
+    .tab.active, .tab:hover {
+      background: var(--deep);
+      color: white;
+      border-color: var(--deep);
+    }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .shop-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .shop-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(107,30,30,0.1); }
+    .shop-img {
+      height: 200px;
+      background: linear-gradient(135deg, #f0ddd8, #e2bfb8);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 52px;
+    }
+    .shop-body { padding: 16px; }
+    .shop-body h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--deep);
+      margin-bottom: 4px;
+    }
+    .shop-body .vol { font-size: 10px; color: var(--muted); letter-spacing: 1px; margin-bottom: 10px; }
+    .shop-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .shop-price { font-size: 14px; color: var(--rose); font-weight: 600; }
+    .shop-btns { display: flex; gap: 6px; }
+    .btn-sm {
+      padding: 5px 12px;
+      font-size: 10px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Josefin Sans', sans-serif;
+      letter-spacing: 1px;
+      transition: all .25s;
+    }
+    .btn-sm.dark { background: var(--deep); color: white; }
+    .btn-sm.dark:hover { background: var(--rose); }
+    .btn-sm.light { background: #f0e4e0; color: var(--deep); }
+    .btn-sm.light:hover { background: #e0ccc6; }
+
+    /* ===== ABOUT US ===== */
+    #about {
+      background: var(--white);
+      padding: 100px 80px;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+      height: 540px;
+    }
+    .about-img-main {
+      width: 72%;
+      height: 440px;
+      background: linear-gradient(135deg, #c0736a, #8b3a3a);
+      border-radius: 160px 160px 12px 12px;
+      position: absolute;
+      right: 0;
+    }
+    .about-img-accent {
+      width: 52%;
+      height: 280px;
+      background: linear-gradient(135deg, #e8c4bc, #d49a90);
+      border-radius: 12px;
+      position: absolute;
+      bottom: 0; left: 0;
+      z-index: 2;
+      box-shadow: 0 20px 60px rgba(107,30,30,0.15);
+    }
+    .about-badge {
+      position: absolute;
+      bottom: 20px; right: 10px;
+      background: var(--deep);
+      color: white;
+      padding: 16px 22px;
+      border-radius: 12px;
+      z-index: 3;
+      text-align: center;
+    }
+    .about-badge strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      display: block;
+    }
+    .about-badge span { font-size: 9px; letter-spacing: 2px; color: var(--gold); }
+    .about-text .section-tag { text-align: left; }
+    .about-text h2 { font-size: 50px; color: var(--deep); text-align: left; line-height: 1.15; }
+    .about-text p { font-size: 13px; color: var(--muted); line-height: 1.9; margin: 20px 0; }
+    .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    .feat-item {
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .feat-icon { font-size: 20px; margin-top: 2px; }
+    .feat-item h4 { font-size: 14px; color: var(--deep); margin-bottom: 2px; }
+    .feat-item p { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+    /* TEAM */
+    .team-section { background: var(--blush); padding: 80px; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .team-card {
+      text-align: center;
+      padding: 32px 20px;
+      background: white;
+      border-radius: 12px;
+      transition: transform .3s;
+    }
+    .team-card:hover { transform: translateY(-6px); }
+    .team-avatar {
+      width: 100px; height: 100px;
+      background: linear-gradient(135deg, #d4a99e, #c07880);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      font-size: 36px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .team-card h3 { font-size: 20px; color: var(--deep); margin-bottom: 4px; }
+    .team-card .role { font-size: 10px; letter-spacing: 2px; color: var(--rose); text-transform: uppercase; }
+    .social-dots { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+    .social-dot { width: 8px; height: 8px; background: var(--rose); border-radius: 50%; opacity: 0.5; }
+    .social-dot:first-child { opacity: 1; }
+
+    /* ===== BLOG / LATEST NEWS ===== */
+    .blog-section { background: var(--white); padding: 80px; }
+    .blog-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .blog-card {
+      background: var(--blush);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform .3s;
+    }
+    .blog-card:hover { transform: translateY(-4px); }
+    .blog-img {
+      height: 160px;
+      position: relative;
+      background: linear-gradient(135deg, #e8c4bc, #c49090);
+    }
+    .blog-date {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--deep);
+      color: white;
+      font-size: 18px;
+      font-family: 'Cormorant Garamond', serif;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 8px;
+    }
+    .blog-body { padding: 18px; }
+    .blog-cat { font-size: 9px; letter-spacing: 2px; color: var(--rose); text-transform: uppercase; margin-bottom: 8px; }
+    .blog-body h4 { font-size: 15px; color: var(--deep); line-height: 1.4; margin-bottom: 8px; }
+    .blog-more { font-size: 10px; letter-spacing: 2px; color: var(--rose); text-transform: uppercase; }
+
+    /* ===== INSTAGRAM ===== */
+    .insta-section { background: var(--blush); padding: 60px 80px; text-align: center; }
+    .insta-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      margin-top: 32px;
+    }
+    .insta-cell {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #e8c4bc, #c49090, #8b6060);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform .25s;
+    }
+    .insta-cell:hover { transform: scale(1.04); }
+    .insta-cell:nth-child(2) { background: linear-gradient(135deg, #b8d4e0, #7aa0b8); }
+    .insta-cell:nth-child(3) { background: linear-gradient(135deg, #e8d4bc, #c4a07a); }
+    .insta-cell:nth-child(4) { background: linear-gradient(135deg, #d8c4e0, #9880b4); }
+    .insta-cell:nth-child(5) { background: linear-gradient(135deg, #e4c8c4, #b8807a); }
+    .insta-cell:nth-child(6) { background: linear-gradient(135deg, #c4d8c4, #80a880); }
+    .insta-cell:nth-child(7) { background: linear-gradient(135deg, #d4c4e8, #9070b8); }
+    .insta-cell:nth-child(8) { background: linear-gradient(135deg, #e8e0c4, #c4b070); }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      background: var(--white);
+      padding: 100px 80px;
+    }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+    .contact-info h2 { font-size: 50px; color: var(--deep); margin-bottom: 24px; }
+    .contact-info p { font-size: 13px; color: var(--muted); line-height: 1.8; margin-bottom: 32px; }
+    .info-item { display: flex; gap: 16px; margin-bottom: 24px; }
+    .info-icon {
+      width: 44px; height: 44px;
+      background: var(--blush);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .info-item h4 { font-size: 12px; letter-spacing: 2px; color: var(--rose); text-transform: uppercase; margin-bottom: 4px; }
+    .info-item p { font-size: 13px; color: var(--dark); }
+    .map-placeholder {
+      width: 100%;
+      height: 200px;
+      background: #e0d0c8;
+      border-radius: 12px;
+      margin-top: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; color: var(--muted);
+      letter-spacing: 2px;
+    }
+
+    /* BOOKING FORM */
+    .booking-form { background: var(--blush); border-radius: 20px; padding: 40px; }
+    .booking-form h3 { font-size: 32px; color: var(--deep); margin-bottom: 8px; }
+    .booking-form .sub { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1px solid #ddd0ca;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 13px;
+      color: var(--dark);
+      background: white;
+      transition: border-color .25s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--rose); }
+    .form-full { grid-column: 1 / -1; }
+    .btn-submit {
+      width: 100%;
+      background: var(--deep);
+      color: white;
+      border: none;
+      padding: 16px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background .3s, transform .2s;
+    }
+    .btn-submit:hover { background: var(--rose); transform: translateY(-2px); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.7);
+      padding: 60px 80px 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 28px;
+      color: white;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .footer-brand p { font-size: 12px; line-height: 1.8; }
+    .footer-brand .tagline {
+      display: inline-block;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-top: 16px;
+    }
+    .footer-col h5 {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.6);
+      font-size: 12px;
+      transition: color .25s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+    }
+    .footer-socials { display: flex; gap: 16px; }
+    .footer-socials a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color .25s;
+    }
+    .footer-socials a:hover { color: var(--gold); }
+
+    /* ===== PROMO BANNER ===== */
+    .promo-banner {
+      background: linear-gradient(135deg, var(--rose), var(--deep));
+      padding: 40px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .promo-text h3 { font-size: 32px; color: white; }
+    .promo-text p { font-size: 12px; color: rgba(255,255,255,0.8); letter-spacing: 2px; }
+    .promo-badge {
+      background: var(--gold);
+      color: var(--deep);
+      padding: 16px 28px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .promo-badge strong { font-size: 32px; font-family: 'Cormorant Garamond', serif; display: block; }
+    .promo-badge span { font-size: 10px; letter-spacing: 2px; }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 1024px) {
+      nav { padding: 0 32px; }
+      .section, #home, #about, #contact,
+      .categories, .price-section, .why-section,
+      .shop-section, .team-section, .blog-section,
+      .insta-section, footer, .promo-banner { padding-left: 32px; padding-right: 32px; }
+      .hero-image-float, .hero-floatbadge, .hero-stats { display: none; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .treat-grid, .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-icons { display: none; }
+      .hamburger { display: flex; }
+      #home { padding: 80px 32px 60px; min-height: auto; }
+      .hero-content h1 { font-size: 52px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-visual { height: 300px; }
+      .treat-grid, .shop-grid, .blog-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .insta-grid { grid-template-columns: repeat(4, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .promo-banner { flex-direction: column; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-content h1 { font-size: 40px; }
+      .shop-grid, .blog-grid { grid-template-columns: 1fr; }
+      .treat-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== MOBILE NAV ===== */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: white;
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      text-decoration: none;
+      font-size: 32px;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--deep);
+    }
+    .mobile-nav-close {
+      position: absolute;
+      top: 24px; right: 32px;
+      font-size: 28px;
+      cursor: pointer;
+      background: none; border: none;
+      color: var(--deep);
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+  <a href="#home" onclick="closeMobileNav()">Home</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#about" onclick="closeMobileNav()">About Us</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact Us</a>
+</div>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">✦ Beauty of Muslimah ✦</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#home" class="nav-logo"><em>SPA Kampoeng</em></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+    <li><a href="#contact" class="btn-book">Book Now</a></li>
+  </ul>
+  <div class="nav-icons">
+    <button>🔍</button>
+    <button>🛒</button>
+  </div>
+  <div class="hamburger" onclick="openMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="home">
+  <div class="hero-bg-text">SPA</div>
+  <div class="hero-content">
+    <span class="hero-badge">✦ Beauty of Muslimah ✦</span>
+    <h1>Elegance <em>comes</em><br/>from within</h1>
+    <p class="hero-subtitle">Dari lelah jadi lega, dari penat jadi tenang.<br/>Rasakan pengalaman spa yang kami hadirkan —<br/>the best version of yourself, for you.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-outline">Book a Session</a>
+    </div>
+  </div>
+  <div class="hero-image-float"></div>
+  <div class="hero-floatbadge">
+    <strong>500+</strong>
+    <span>Happy Clients</span>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-lbl">Happy Clients</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">20+</div>
+      <div class="stat-lbl">Treatments</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5★</div>
+      <div class="stat-lbl">Rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="categories">
+  <div class="section-header">
+    <span class="section-tag">✦ Our Specialties</span>
+    <h2>Treatments & Services</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-img" style="background: linear-gradient(135deg,#c0736a,#8b3a3a); height:100%;"></div>
+      <div class="cat-overlay">
+        <div class="cat-icon">🌿</div>
+        <h3>Body Treatment</h3>
+        <p>Mulai Rp 50.000</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img" style="background: linear-gradient(135deg,#9ab0c0,#6a8090); height:100%;"></div>
+      <div class="cat-overlay">
+        <div class="cat-icon">💆</div>
+        <h3>Hair Treatment</h3>
+        <p>Mulai Rp 50.000</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img" style="background: linear-gradient(135deg,#d4a0b0,#a07080); height:100%;"></div>
+      <div class="cat-overlay">
+        <div class="cat-icon">💍</div>
+        <h3>Wedding Spa</h3>
+        <p>Mulai Rp 400.000</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img" style="background: linear-gradient(135deg,#b0c4a0,#708060); height:100%;"></div>
+      <div class="cat-overlay">
+        <div class="cat-icon">🤱</div>
+        <h3>Maternity Spa</h3>
+        <p>Mulai Rp 205.000</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="section">
+  <div class="section-header">
+    <span class="section-tag">✦ Featured</span>
+    <h2>Signature Packages</h2>
+    <p>Paket perawatan terbaik kami, dirancang untuk memberikan relaksasi dan kecantikan optimal.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="treat-grid">
+    <div class="treat-card">
+      <div class="treat-img">🌸</div>
+      <div class="treat-body">
+        <span class="badge">Signature</span>
+        <h3>Healthy Spa</h3>
+        <p>Paket perawatan tubuh menyeluruh dengan bahan alami pilihan untuk menjaga kesehatan dan kecantikan kulit.</p>
+        <div class="treat-footer">
+          <div class="treat-price">
+            <span>Mulai dari</span>
+            Rp 700.000
+          </div>
+          <span class="treat-dur">⏱ 120 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="treat-card">
+      <div class="treat-img">🌙</div>
+      <div class="treat-body">
+        <span class="badge">Best Seller</span>
+        <h3>Relaxing Spa</h3>
+        <p>Rasakan ketenangan mendalam dengan aroma terapi dan pijatan tradisional yang menenangkan pikiran dan tubuh.</p>
+        <div class="treat-footer">
+          <div class="treat-price">
+            <span>Mulai dari</span>
+            Rp 780.000
+          </div>
+          <span class="treat-dur">⏱ 150 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="treat-card">
+      <div class="treat-img">💎</div>
+      <div class="treat-body">
+        <span class="badge">Premium</span>
+        <h3>Star Best Hair</h3>
+        <p>Perawatan rambut premium dengan formula khusus untuk rambut lebih kuat, berkilau, dan sehat.</p>
+        <div class="treat-footer">
+          <div class="treat-price">
+            <span>Mulai dari</span>
+            Rp 375.000
+          </div>
+          <span class="treat-dur">⏱ 90 min</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE TABLE -->
+<div class="price-section">
+  <div class="section-header">
+    <span class="section-tag">✦ Treatments & Prices</span>
+    <h2>All Packages</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="price-table">
+    <div class="price-row">
+      <span class="price-name">Body Treatment (Non Paket)</span>
+      <span class="price-dots"></span>
+      <span class="price-val">Rp 50.000</span>
+    </div>
+    <div class="price-row">
+      <span class="price-name">Hair Treatment (Non Paket)</span>
+      <span class="price-dots"></span>
+      <span class="price-val">Rp 50.000</span>
+    </div>
+    <div class="price-row">
+      <span class="price-name">Wedding Spa</span>
+      <span class="price-dots"></span>
+      <span class="price-val">Rp 400.000</span>
+    </div>
+    <div class="price-row">
+      <span class="price-name">Maternity Spa</span>
+      <span class="price-dots"></span>
+      <span class="price-val">Rp 205.000</span>
+    </div>
+    <div class="price-row">
+      <span class="price-name">Mom & Kids Spa</span>
+      <span class="price-dots"></span>
+      <span class="price-val">Rp 150.000</span>
+    </div>
+    <div class="price-row">
+      <span class="price-name">Healthy Spa</span>
+      <span class="price-dots"></span>
+      <span class="price-val">Rp 700.000</span>
+    </div>
+    <div class="price-row">
+      <span class="price-name">Relaxing Spa</span>
+      <span class="price-dots"></span>
+      <span class="price-val">Rp 780.000</span>
+    </div>
+    <div class="price-row">
+      <span class="price-name">Happy Pedicure</span>
+      <span class="price-dots"></span>
+      <span class="price-val">Rp 165.000</span>
+    </div>
+    <div class="price-row">
+      <span class="price-name">Dazzle Spa</span>
+      <span class="price-dots"></span>
+      <span class="price-val">Rp 345.000</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+  <div class="promo-text">
+    <h3>25% Off Body & Hair Treatment</h3>
+    <p>Book sekarang dan dapatkan penawaran spesial untuk pelanggan baru</p>
+  </div>
+  <div class="promo-badge">
+    <strong>25%</strong>
+    <span>DISCOUNT</span>
+  </div>
+  <a href="#contact" class="btn-primary" style="flex-shrink:0;">Book Now</a>
+</div>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="why-section">
+  <div class="why-header">
+    <span class="section-tag">✦ Why Choose Us</span>
+    <h2>Not Just a Spa —<br/>It's Your Safe Space</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-icon">🌿</div>
+      <h3>Professional Care</h3>
+      <p>Terapis berpengalaman yang berdedikasi memberikan perawatan terbaik sesuai kebutuhan Anda.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">✨</div>
+      <h3>Premium Brands</h3>
+      <p>Produk terbaik untuk layanan spa yang lebih nyaman dan berkualitas tinggi.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🌱</div>
+      <h3>Natural Cosmetics</h3>
+      <p>Disiapkan dengan bahan alami yang memperbarui kulit Anda, menjaga kelembutan dan kesehatannya.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SHOP ===== -->
+<section class="shop-section">
+  <div class="section-header">
+    <span class="section-tag">✦ Our Shop</span>
+    <h2>Beauty Products</h2>
+    <p>Produk perawatan pilihan untuk melanjutkan ritual kecantikan Anda di rumah.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="shop-tabs">
+    <button class="tab active">All Products</button>
+    <button class="tab">Nail Polishes</button>
+    <button class="tab">Makeup Bases</button>
+    <button class="tab">Lipsticks</button>
+    <button class="tab">Night Creams</button>
+    <button class="tab">Mascaras</button>
+  </div>
+  <div class="shop-grid">
+    <div class="shop-card">
+      <div class="shop-img">💅</div>
+      <div class="shop-body">
+        <h4>Face Toner</h4>
+        <p class="vol">200ml / 50ml</p>
+        <div class="shop-footer">
+          <span class="shop-price">$20</span>
+          <div class="shop-btns">
+            <button class="btn-sm dark">Add</button>
+            <button class="btn-sm light">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-img">🌙</div>
+      <div class="shop-body">
+        <h4>Night Cream</h4>
+        <p class="vol">$30 / 50ml</p>
+        <div class="shop-footer">
+          <span class="shop-price">$30</span>
+          <div class="shop-btns">
+            <button class="btn-sm dark">Add</button>
+            <button class="btn-sm light">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-img">✨</div>
+      <div class="shop-body">
+        <h4>Makeup Base</h4>
+        <p class="vol">$24 / 30ml</p>
+        <div class="shop-footer">
+          <span class="shop-price">$24</span>
+          <div class="shop-btns">
+            <button class="btn-sm dark">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="shop-card">
+      <div class="shop-img">🖌️</div>
+      <div class="shop-body">
+        <h4>Make Up Brush</h4>
+        <p class="vol">Professional Set</p>
+        <div class="shop-footer">
+          <span class="shop-price">$20</span>
+          <div class="shop-btns">
+            <button class="btn-sm dark">Add</button>
+            <button class="btn-sm light">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT US ===== -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-img-main"></div>
+      <div class="about-img-accent"></div>
+      <div class="about-badge">
+        <strong>5★</strong>
+        <span>Happy Client,<br/>Happy Therapist</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-tag">✦ About Us</span>
+      <h2>Experience Natural Beauty & Deep Relaxation</h2>
+      <p>Kami menawarkan rangkaian perawatan spa tradisional dan modern yang dirancang untuk merilekskan tubuh, menyegarkan pikiran, dan meningkatkan kecantikan alami Anda.</p>
+      <p>Terapis berpengalaman kami berdedikasi memberikan perawatan personal yang disesuaikan dengan kebutuhan Anda, memastikan setiap kunjungan menjadi pengalaman yang menyenangkan.</p>
+      <div class="about-features">
+        <div class="feat-item">
+          <span class="feat-icon">🌿</span>
+          <div>
+            <h4>Affordable Price</h4>
+            <p>Harga terjangkau tanpa mengorbankan kualitas</p>
+          </div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">💆</span>
+          <div>
+            <h4>Professional Therapist</h4>
+            <p>Terapis berpengalaman & bersertifikat</p>
+          </div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">🏡</span>
+          <div>
+            <h4>Comfortable Place</h4>
+            <p>Suasana nyaman dan private untuk Anda</p>
+          </div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">🌸</span>
+          <div>
+            <h4>Natural Products</h4>
+            <p>Menggunakan bahan-bahan alami pilihan</p>
+          </div>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary" style="display:inline-block; margin-top:8px;">Book a Session</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div class="section-header">
+    <span class="section-tag">✦ Our Team</span>
+    <h2>Meet Our Professionals</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">👩</div>
+      <h3>Marianna Holder</h3>
+      <p class="role">Lead Therapist</p>
+      <div class="social-dots"><span class="social-dot"></span><span class="social-dot"></span><span class="social-dot"></span></div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👩</div>
+      <h3>Tiffany Anderson</h3>
+      <p class="role">Skin Care Specialist</p>
+      <div class="social-dots"><span class="social-dot"></span><span class="social-dot"></span><span class="social-dot"></span></div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👩</div>
+      <h3>Briona Fitzgerald</h3>
+      <p class="role">Hair Treatment Expert</p>
+      <div class="social-dots"><span class="social-dot"></span><span class="social-dot"></span><span class="social-dot"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOG ===== -->
+<section class="blog-section">
+  <div class="section-header">
+    <span class="section-tag">✦ Latest News</span>
+    <h2>Our Blog</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-img"><div class="blog-date">18</div></div>
+      <div class="blog-body">
+        <p class="blog-cat">Spa / Treatment</p>
+        <h4>3 Benefits of Traditional Spa Treatments for Your Body and Mind</h4>
+        <p class="blog-more">Read more →</p>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img" style="background:linear-gradient(135deg,#c4d8e0,#8ab0c0);"><div class="blog-date">31</div></div>
+      <div class="blog-body">
+        <p class="blog-cat">Nail Care / Treatment</p>
+        <h4>Simple Nail Care Tips for Healthy and Beautiful Nails</h4>
+        <p class="blog-more">Read more →</p>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img" style="background:linear-gradient(135deg,#d4c4a0,#b09060);"><div class="blog-date">15</div></div>
+      <div class="blog-body">
+        <p class="blog-cat">Hair Care / Mama</p>
+        <h4>Natural Hair Care Routines for Stronger and Shinier Hair</h4>
+        <p class="blog-more">Read more →</p>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img" style="background:linear-gradient(135deg,#d4b0c0,#a07090);"><div class="blog-date">21</div></div>
+      <div class="blog-body">
+        <p class="blog-cat">Body / Treatment</p>
+        <h4>Relaxing Body Treatments to Relieve Stress and Boost Wellness</h4>
+        <p class="blog-more">Read more →</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="insta-section">
+  <span class="section-tag">✦ Follow Our Instagram</span>
+  <h2 style="font-size:40px; color:var(--deep);">@spakampoeng.sukoharjo</h2>
+  <div class="insta-grid">
+    <div class="insta-cell"></div>
+    <div class="insta-cell"></div>
+    <div class="insta-cell"></div>
+    <div class="insta-cell"></div>
+    <div class="insta-cell"></div>
+    <div class="insta-cell"></div>
+    <div class="insta-cell"></div>
+    <div class="insta-cell"></div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-tag">✦ Reach Us</span>
+    <h2>Contact Us</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>Let's Connect</h2>
+      <p>Hubungi kami untuk reservasi atau pertanyaan lebih lanjut. Kami siap membantu Anda mendapatkan pengalaman spa terbaik.</p>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>Jl. Slamet Riyadi Depan Masjid Agung Baiturrahman No.42, Mojo 2/5, Gayam, Kec. Sukoharjo, Kabupaten Sukoharjo, Jawa Tengah 57514</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📱</div>
+        <div>
+          <h4>Instagram</h4>
+          <p>@spakampoeng.sukoharjo</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <p>(+62) 812-5897-6887</p>
+        </div>
+      </div>
+      <div class="map-placeholder">📍 SPA Kampoeng — Sukoharjo, Jawa Tengah</div>
+    </div>
+
+    <div class="booking-form">
+      <h3>Book Appointment</h3>
+      <p class="sub">SPA Kampoeng Sukoharjo</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="bk-fname" placeholder="First name" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="bk-lname" placeholder="Last name" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="bk-email" placeholder="Email" />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="bk-phone" placeholder="Phone" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="bk-date" />
+        </div>
+        <div class="form-group">
+          <label>Time</label>
+          <input type="time" id="bk-time" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group form-full">
+          <label>Service</label>
+          <select id="bk-service" onchange="updatePrice()">
+            <option value="">-- Pilih Layanan --</option>
+            <option value="Body Treatment|50000|60">Body Treatment</option>
+            <option value="Hair Treatment|50000|60">Hair Treatment</option>
+            <option value="Wedding Spa|400000|180">Wedding Spa</option>
+            <option value="Maternity Spa|205000|120">Maternity Spa</option>
+            <option value="Mom & Kids Spa|150000|90">Mom &amp; Kids Spa</option>
+            <option value="Healthy Spa|700000|120">Healthy Spa</option>
+            <option value="Relaxing Spa|780000|150">Relaxing Spa</option>
+            <option value="Happy Pedicure|165000|60">Happy Pedicure</option>
+            <option value="Dazzle Spa|345000|90">Dazzle Spa</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PRICE DISPLAY -->
+      <div id="price-display" style="display:none; background:linear-gradient(135deg,#6B1E1E,#a04040); border-radius:12px; padding:16px 20px; margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <p style="font-size:10px; letter-spacing:2px; color:rgba(255,255,255,0.7); text-transform:uppercase; margin-bottom:4px;">Layanan Dipilih</p>
+            <p id="selected-service-name" style="font-family:'Cormorant Garamond',serif; font-size:20px; color:white;"></p>
+            <p id="selected-duration" style="font-size:11px; color:rgba(255,255,255,0.6); margin-top:2px;">⏱ Durasi: —</p>
+          </div>
+          <div style="text-align:right;">
+            <p style="font-size:10px; letter-spacing:2px; color:rgba(255,255,255,0.7); text-transform:uppercase; margin-bottom:4px;">Total Harga</p>
+            <p id="selected-price" style="font-family:'Cormorant Garamond',serif; font-size:32px; color:#C9A96E; font-weight:600;"></p>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="proceedToPayment()">Lanjut ke Pembayaran →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">SPA Kampoeng</span>
+      <p>Beauty of Muslimah — Inspired by nature, designed for your comfort. Rasakan pengalaman spa yang autentik dan penuh kehangatan.</p>
+      <span class="tagline">✦ Empowering Beauty Through Nature ✦</span>
+    </div>
+    <div class="footer-col">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Body Treatment</a></li>
+        <li><a href="#">Hair Treatment</a></li>
+        <li><a href="#">Wedding Spa</a></li>
+        <li><a href="#">Maternity Spa</a></li>
+        <li><a href="#">Mom & Kids Spa</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">@spakampoeng.sukoharjo</a></li>
+        <li><a href="#">(+62) 812-5897-6887</a></li>
+        <li><a href="#">Sukoharjo, Jawa Tengah</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 SPA Kampoeng. All rights reserved. Built by <strong style="color:var(--gold)">Neyara Tech Group</strong></p>
+    <div class="footer-socials">
+      <a href="#">📸</a>
+      <a href="#">💬</a>
+      <a href="#">🐦</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+  function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+  // Shop tabs
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Service price map
+  function updatePrice() {
+    const sel = document.getElementById('bk-service');
+    const val = sel.value;
+    const display = document.getElementById('price-display');
+    if (!val) { display.style.display = 'none'; return; }
+    const [name, price, dur] = val.split('|');
+    document.getElementById('selected-service-name').textContent = name;
+    document.getElementById('selected-price').textContent = 'Rp ' + parseInt(price).toLocaleString('id-ID');
+    document.getElementById('selected-duration').textContent = '⏱ Durasi: ' + dur + ' menit';
+    display.style.display = 'block';
+  }
+
+  function proceedToPayment() {
+    const fname = document.getElementById('bk-fname').value.trim();
+    const lname = document.getElementById('bk-lname').value.trim();
+    const email = document.getElementById('bk-email').value.trim();
+    const phone = document.getElementById('bk-phone').value.trim();
+    const date  = document.getElementById('bk-date').value;
+    const time  = document.getElementById('bk-time').value;
+    const svcVal = document.getElementById('bk-service').value;
+    if (!fname || !lname || !email || !phone || !date || !time || !svcVal) {
+      alert('Mohon lengkapi semua data terlebih dahulu!'); return;
+    }
+    const [svcName, price, dur] = svcVal.split('|');
+    const bookingId = 'BK' + Date.now().toString().slice(-6);
+    const bookingData = { bookingId, fname, lname, email, phone, date, time, svcName, price, dur };
+    localStorage.setItem('pendingBooking', JSON.stringify(bookingData));
+    window.location.href = 'payment.html';
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.treat-card, .cat-card, .why-item, .shop-card, .blog-card, .team-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
